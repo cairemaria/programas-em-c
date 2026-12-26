@@ -25,12 +25,14 @@ int LerPalpites(int num){
    printf("Adivinha o valor de 1-100: ");  
       
    int lidos = scanf("%d", &tentativa);
-   
+
+
    if(lidos == EOF){
       exit(EXIT_FAILURE);
 
    }
         int c;                       // limpa o resto da linha
+   
         while ((c = getchar()) != '\n' && c != EOF)
             ;
 
