@@ -16,21 +16,38 @@ int  GerarNumero(void){
 
 int LerPalpites(int num){
 
-   int tentativa = 0;
+   int tentativa;
    int contagem = 0;
 
 
    do{
       
-   printf("Adivinha o valor: ");
-   if(scanf("%d", &tentativa) != 1){
+   printf("Adivinha o valor de 1-100: ");  
+      
+   int lidos = scanf("%d", &tentativa);
+   
+   if(lidos == EOF){
+      exit(EXIT_FAILURE);
 
-      printf("Valor Invalido!!\n");
-
-      return 1;
    }
+        int c;                       // limpa o resto da linha
+        while ((c = getchar()) != '\n' && c != EOF)
+            ;
 
-   getchar();
+            if(lidos != 1){
+
+               printf("Valor invalido!!\n");
+               continue;
+
+            }
+
+    
+   if(tentativa < 1 || tentativa > 100){
+         printf("Numero fora do intervalo!!\n");
+      
+         continue;
+      } 
+      
 
    contagem++;
 
@@ -47,6 +64,7 @@ int LerPalpites(int num){
       printf("Acertaste!!");
    }
     
+
 
 
 }while(tentativa != num && contagem < 5);
@@ -71,7 +89,7 @@ int main(void){
    int verifica = LerPalpites(escolhido);
     
 
-   printf("\n",verifica);
+   printf("%d\n",verifica);
    return 0;
 
 }
